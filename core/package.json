@@ -1,0 +1,11 @@
+{
+  "name": "@hatly/core",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/",
+    "sync-core": "node -e \"require('fs').cpSync('src','../supabase/functions/_shared/core',{recursive:true})\""
+  }
+}
