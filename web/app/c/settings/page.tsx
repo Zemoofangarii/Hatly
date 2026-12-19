@@ -15,7 +15,7 @@ const RESTRICTED = ['prescription', 'alcohol', 'tobacco', 'cash', 'idMeds', 'ill
 export default function Settings() {
   const { t, locale, setLocale } = useI18n();
   const router = useRouter();
-  const { profile, refresh } = useProfile('customer');
+  const { profile, session, refresh } = useProfile('customer');
   const [name, setName] = useState(''); const [saving, setSaving] = useState(false); const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [restricted, setRestricted] = useState(false); const [out, setOut] = useState(false);
   useEffect(() => { if (profile) setName(profile.full_name ?? ''); }, [profile]);
@@ -34,7 +34,7 @@ export default function Settings() {
     <Page title={t('settings')} back="/c">
       <Card>
         <Field label={t('fullName')}><Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></Field>
-        <div className="mt-1 text-[13px] text-muted" dir="ltr">{profile.phone}</div>
+        <div className="mt-1 text-[13px] text-muted" dir="ltr">{session?.user.email ?? profile.phone}</div>
         {msg && <div className={cx('mt-2 text-xs font-medium', msg.ok ? 'text-brand-700' : 'text-danger')}>{msg.text}</div>}
         <div className="mt-3"><Button loading={saving} disabled={name.trim().length < 2 || name.trim() === (profile.full_name ?? '')} onClick={save}>{t('save')}</Button></div>
       </Card>
